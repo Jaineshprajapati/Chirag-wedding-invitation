@@ -179,7 +179,7 @@
 @keyframes rp-lantern-rise {
   0% {
     opacity: 0;
-    transform: translate(0, 0) scale(1);
+    transform: translate(0, 0) scale(0.5);
   }
   6% {
     opacity: 1;
@@ -194,7 +194,7 @@
         calc(var(--rp-h) * -0.6),
         0
       )
-      scale(0.55);
+      scale(1);
   }
 }
 
@@ -232,13 +232,19 @@
   text-align: center;
   align-items: center;
   gap: calc(var(--rp-w) * 0.026);
-  padding: calc(var(--rp-h) * 0.075) 10% calc(var(--rp-h) * 0.45);
+  padding: calc(var(--rp-h) * 0.075) 10% calc(var(--rp-h) * 0.40); /* bottom = 30% */
+  box-sizing: border-box;
+  min-height: var(--rp-h);   /* fill the whole section */
   color: var(--rp-ivory);
   flex-direction: column;
   display: flex;
   position: relative;
 }
 
+/* "Thank You" stays at the top; everything after it sits at the bottom */
+.rp-footer__sign {
+  margin-top: auto;
+}
 .rp-footer__heading {
   font-family:"Pinyon Script",
     Allura,

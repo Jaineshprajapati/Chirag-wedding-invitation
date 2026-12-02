@@ -42,7 +42,7 @@ export const inviteData = {
     partnerOne: "Chirag",
     partnerJoiner: "&",
     partnerTwo: "Bhakti",
-    weddingDateISO: "2027-02-12T19:00:00+05:30",
+    weddingDateISO: "2027-02-12T07:00:00+05:30", // 12 Feb 2027, 7:00 AM IST
     scrollHint: "Scroll down",
     saveHeading: "Save the Date",
     scratchKicker: "SCRATCH TO UNLOCK",
@@ -56,8 +56,8 @@ export const inviteData = {
       name: "Chirag Bajaniya",
       parents: withNames(
         "Son of",
-        "Mr. Jayntibhai Bajaniya",
-        "Mrs. Kavita Rathore",
+        "Mr. Jayantibhai Bajaniya",
+        "Mrs. Manishaben Bajaniya",
       ),
       extra: withNames(
         "Grandson of",
@@ -66,11 +66,11 @@ export const inviteData = {
       ),
     },
     two: {
-      name: "Ananya Shekhawat",
+      name: "Bhakti Tank",
       parents: withNames(
         "Daughter of",
-        "Mr. Rajveer Singh Shekhawat",
-        "Mrs. Meenakshi Shekhawat",
+        "Mr. Kishorbhai Tank",
+        "Mrs. Bhavnaben Tank",
       ),
       extra: withNames(
         "Granddaughter of",
@@ -86,7 +86,7 @@ export const inviteData = {
     sideHint: "Tap a window to see its events",
     directionsLabel: "Get Directions",
     calendarLabel: "Add to Calendar",
-    split: true, // true = groom / bride picker, false = one combined schedule
+    split: false, // true = groom / bride picker, false = one combined schedule
     one: {
       label: "Vihaan",
       team: "Team Groom",
@@ -94,19 +94,19 @@ export const inviteData = {
       items: [
         event("g1", {
           illustration: "haldi-1",
-          name: "Haldi",
-          date: "2027-02-10",
-          time: "11:00",
+          name: "Mandap Muhurat & GrahShanti",
+          date: "2027-02-11",
+          time: "14:00",
           venue: `Courtyard, ${HAVELI}`,
           address: PLACE,
           mapUrl: MAP,
         }),
         event("g2", {
-          illustration: "mehndi-1",
-          name: "Mehndi",
-          date: "2027-02-10",
-          time: "17:00",
-          venue: `Garden Terrace, ${HAVELI}`,
+          illustration: "haldi-1",
+          name: "Haldi & Pithi Ceremony",
+          date: "2027-02-11",
+          time: "15:30",
+          venue: `Courtyard, ${HAVELI}`,
           address: PLACE,
           mapUrl: MAP,
         }),
@@ -114,7 +114,7 @@ export const inviteData = {
           illustration: "sangeet-1",
           name: "Sangeet Night",
           date: "2027-02-11",
-          time: "19:30",
+          time: "21:00",
           venue: `Darbar Hall, ${HAVELI}`,
           address: PLACE,
           mapUrl: MAP,
@@ -123,71 +123,20 @@ export const inviteData = {
           illustration: "wedding-4",
           name: "Baraat & Wedding",
           date: "2027-02-12",
-          time: "19:00",
+          time: "07:00",
           venue: `Lakeside Lawns, ${HAVELI}`,
           address: PLACE,
           mapUrl: MAP,
         }),
-        event("g5", {
-          illustration: "wedding-reception-1",
-          name: "Reception",
-          date: "2027-02-13",
-          time: "20:00",
-          venue: `Darbar Hall, ${HAVELI}`,
-          address: PLACE,
-          mapUrl: MAP,
-        }),
-      ],
-    },
-    two: {
-      label: "Ananya",
-      team: "Team Bride",
-      photo: "/assets/templates/rajasthan-palace/v1/side-bride.webp",
-      items: [
-        event("b1", {
-          illustration: "lagun-1",
-          name: "Lagan & Tilak",
-          date: "2027-02-09",
-          time: "12:00",
-          venue: "Shekhawat Niwas",
-          address: "Civil Lines, Jaipur",
-        }),
-        event("b2", {
-          illustration: "mehndi-1",
-          name: "Mehndi",
-          date: "2027-02-10",
-          time: "16:00",
-          venue: `Garden Terrace, ${HAVELI}`,
-          address: PLACE,
-          mapUrl: MAP,
-        }),
-        event("b3", {
-          illustration: "haldi-1",
-          name: "Haldi",
-          date: "2027-02-11",
-          time: "10:30",
-          venue: `Courtyard, ${HAVELI}`,
-          address: PLACE,
-          mapUrl: MAP,
-        }),
-        event("b4", {
-          illustration: "sangeet-2",
-          name: "Sangeet Night",
-          date: "2027-02-11",
-          time: "19:30",
-          venue: `Darbar Hall, ${HAVELI}`,
-          address: PLACE,
-          mapUrl: MAP,
-        }),
-        event("b5", {
-          illustration: "wedding-1",
-          name: "Wedding",
-          date: "2027-02-12",
-          time: "19:00",
-          venue: `Lakeside Lawns, ${HAVELI}`,
-          address: PLACE,
-          mapUrl: MAP,
-        }),
+        // event("g5", {
+        //   illustration: "wedding-reception-1",
+        //   name: "Reception",
+        //   date: "2027-02-13",
+        //   time: "20:00",
+        //   venue: `Darbar Hall, ${HAVELI}`,
+        //   address: PLACE,
+        //   mapUrl: MAP,
+        // }),
       ],
     },
   },
@@ -220,33 +169,34 @@ export const inviteData = {
   },
 
   footer: {
-    heading: "Thank You",
-    message:
-      "Your presence, love and blessings mean more to us than we can say. We cannot wait to celebrate this beautiful beginning with you.",
+    heading: "",
+    message: "",
     signoff: "With love,",
-    signed: "Vihaan & Ananya",
-    hashtag: "#VihaanWedsAnanya",
+    signed: "Chirag & Bhakti",
+    hashtag: "#ChiragWedsBhakti",
     button: "Send a Wish Lantern",
     wishes: [
-      "May your home always be full of laughter and love",
-      "Wishing you a lifetime of happiness, side by side",
-      "May every sunrise bring you closer to each other",
-      "Blessings for a marriage full of joy and peace",
-      "May your love grow stronger with every passing year",
-      "Wishing you endless adventures and many sweet memories together",
-      "May your journey together be blessed and beautiful",
-      "Here is to love, laughter and happily ever after",
+      "Happy Married Life! બાકી નોકઝોક તો ચાલતી જ રહેશે! 😂",
+      "લગ્નની ખૂબ ખૂબ શુભેચ્છાઓ! હવે એકબીજાને સહન કરવાની આદત પાડજો! 🤣",
+      "Made for Each Other! હવે રોજ એકબીજાને યાદ કરાવતા રહેજો! ❤️",
+      "સાત ફેરા પૂરા થયા, હવે સાત જન્મ સુધી એકબીજાની વાત માનજો! 😜",
+      "Happy Married Life! હવે Shopping અને Arguments બંને સાથે કરજો! 😂",
+      "જીવનભર ખુશ રહેજો! અને હા, Sorry કોણ બોલશે એ તમે નક્કી કરજો! 🤭",
+      "એકબીજાને પ્રેમ કરતા રહેજો, બાકી રિસામણા તો થતા જ રહેશે!",
+      "Congratulations! હવે એકબીજાના Favourite પણ અને Headache પણ તમે જ! 😂",
+      "તમારી જોડી સલામત રહે, બાકી નાના મોટા ઝઘડા તો પ્રેમની નિશાની છે!",
+      "Happy Forever! હવે કોઈ પણ Plan એકબીજાને પૂછ્યા વગર નહીં! 🤣",
+      "પ્રેમ વધતો રહે અને ગુસ્સો ઘટતો રહે, બસ આટલી જ શુભેચ્છા! ❤️",
+      "લગ્નજીવનની શરૂઆત મુબારક! હવે એકબીજાના નખરા પણ ઉઠાવજો! 😜",
+      "હસતા રહેજો, રમતા રહેજો અને એકબીજાને ચીડવતા રહેજો! ❤️",
+      "Happy Married Life! હવે Best Friend જ Life Partner બની ગયા! 🫶",
+      "બંનેની જોડી આવી જ જામતી રહે, બાકી ઘરમાં કોનું ચાલે એ રહસ્ય જ રહે! 🤭",
+      "ખુશીઓ ભરપૂર રહે અને Sunday ની ઊંઘ ક્યારેય અધૂરી ના રહે! 😴",
     ],
   },
 };
 
 /** Which events to show for the picked side (or all, merged and sorted). */
-export function getSchedule(events, side) {
-  if (events.split) {
-    return { both: true, side, items: events[side].items };
-  }
-  const merged = [...events.one.items, ...events.two.items].sort((a, b) =>
-    `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`),
-  );
-  return { both: false, side: "one", items: merged };
+export function getSchedule(events) {
+  return { both: false, side: "one", items: events.one.items };
 }

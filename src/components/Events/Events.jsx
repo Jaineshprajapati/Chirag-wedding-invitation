@@ -3,7 +3,6 @@ import { ASSETS, EVENT_CARD_ART, SIDE_PICKER_ART } from "../../config/assets";
 import { cx, firstText, hasText, maxLen } from "../../utils/text";
 import WordReveal from "../common/WordReveal";
 import EventCard from "./EventCard";
-import SidePicker from "./SidePicker";
 import { useEventsScroll } from "./useEventsScroll";
 import "./Events.css";
 
@@ -29,7 +28,7 @@ const cssVars = (screens) => ({
  * "Wedding Festivities". A tall, pinned section: the title + side picker and
  * every event card ride on a rail that scrolls upward as the page scrolls.
  */
-export default function Events({ data, schedule, onSide, names }) {
+export default function Events({ data, schedule, names }) {
   const sectionRef = useRef(null);
   const headingRef = useRef(null);
   const railRef = useRef(null);
@@ -56,7 +55,11 @@ export default function Events({ data, schedule, onSide, names }) {
     const fit = () => {
       el.style.removeProperty("--rp-ev-fit");
       const ratio = el.scrollWidth / Math.max(1, el.clientWidth);
-      if (ratio > 1.005) el.style.setProperty("--rp-ev-fit", String(Math.floor((0.97 / ratio) * 1000) / 1000));
+      if (ratio > 1.005)
+        el.style.setProperty(
+          "--rp-ev-fit",
+          String(Math.floor((0.97 / ratio) * 1000) / 1000),
+        );
     };
     const schedule_ = () => {
       cancelAnimationFrame(raf);
@@ -64,7 +67,10 @@ export default function Events({ data, schedule, onSide, names }) {
     };
     schedule_();
     document.fonts?.ready.then(schedule_).catch(() => {});
-    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule_);
+    const ro =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(schedule_);
     ro?.observe(el.parentElement ?? el);
     return () => {
       cancelAnimationFrame(raf);
@@ -73,10 +79,7 @@ export default function Events({ data, schedule, onSide, names }) {
     };
   }, [both, data.heading]);
 
-  const labels = {
-    one: firstText(data.one.label, names.one, "Partner 1"),
-    two: firstText(data.two.label, names.two, "Partner 2"),
-  };
+  const labels = { one: firstText(data.one.label, names.one, "Partner 1") };
 
   const pickSide = (key) => {
     if (key === side) return;
@@ -84,7 +87,10 @@ export default function Events({ data, schedule, onSide, names }) {
     // if the section is already scrolled past its top, bring it back to the start
     const section = sectionRef.current;
     if (section && section.getBoundingClientRect().top < -2) {
-      window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top, behavior: "smooth" });
+      window.scrollTo({
+        top: window.scrollY + section.getBoundingClientRect().top,
+        behavior: "smooth",
+      });
     }
   };
 
@@ -95,23 +101,35 @@ export default function Events({ data, schedule, onSide, names }) {
       style={cssVars(count + (hasTitle ? 1 : 0) + 0.25)}
     >
       <div className="rp-events__pin">
-        <img className="rp-events__sky" src={ASSETS.eventsSky} alt="" loading="lazy" decoding="async" draggable={false} />
+        <img
+          className="rp-events__sky"
+          src={ASSETS.eventsSky}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
 
         <div className="rp-events__window" ref={windowRef}>
           <div className="rp-events__rail" ref={railRef}>
             {hasTitle && (
-              <div className={cx("rp-events__panel is-title", !both && "is-plain")}>
+              <div
+                className={cx("rp-events__panel is-title", !both && "is-plain")}
+              >
                 <div className="rp-events__title">
                   {hasText(data.heading) && (
                     <h2
                       ref={headingRef}
                       className="rp-heading rp-events__heading"
-                      style={{ "--rp-ev-word": String(maxLen(6, ...data.heading.split(/\s+/))) }}
+                      style={{
+                        "--rp-ev-word": String(
+                          maxLen(6, ...data.heading.split(/\s+/)),
+                        ),
+                      }}
                     >
                       <WordReveal text={data.heading} step={90} />
                     </h2>
                   )}
-                  {both && <SidePicker data={data} side={side} labels={labels} onPick={pickSide} />}
                 </div>
               </div>
             )}
@@ -135,8 +153,22 @@ export default function Events({ data, schedule, onSide, names }) {
           </div>
         </div>
 
-        <img className="rp-events__plate is-top" src={ASSETS.eventsTop} alt="" loading="lazy" decoding="async" draggable={false} />
-        <img className="rp-events__plate is-bottom" src={ASSETS.eventsBottom} alt="" loading="lazy" decoding="async" draggable={false} />
+        <img
+          className="rp-events__plate is-top"
+          src={ASSETS.eventsTop}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
+        <img
+          className="rp-events__plate is-bottom"
+          src={ASSETS.eventsBottom}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
       </div>
     </section>
   );

@@ -67,9 +67,12 @@ export default function App() {
     families.two.name,
     families.two.parents.text,
   ].some(hasText);
-  const showEvents = events.one.items.length > 0 || events.two.items.length > 0;
+  const showEvents = events.one.items.length > 0;
   const showGallery = gallery.photos.length > 0;
-  const showFooter = hasText(footer.heading) || hasText(footer.message) || hasText(footer.signed);
+  const showFooter =
+    hasText(footer.heading) ||
+    hasText(footer.message) ||
+    hasText(footer.signed);
 
   return (
     <main
@@ -85,17 +88,24 @@ export default function App() {
         {showEvents && (
           <Events
             data={events}
-            schedule={getSchedule(events, side)}
-            onSide={pickSide}
-            names={{ one: firstWord(hero.partnerOne), two: firstWord(hero.partnerTwo) }}
+            schedule={getSchedule(events)}
+            names={{ one: firstWord(hero.partnerOne) }}
           />
         )}
         {showGallery && <Gallery data={gallery} />}
-        <Rsvp data={rsvp} />
+        {/* <Rsvp data={rsvp} /> */}
         {showFooter && <Footer data={footer} />}
       </div>
 
-      {hasIntro && <Intro label={data.intro.unlockLabel} music={music} videoSrc={ASSETS.introVideo} onReveal={onReveal} onGone={onGone} />}
+      {hasIntro && (
+        <Intro
+          label={data.intro.unlockLabel}
+          music={music}
+          videoSrc={ASSETS.introVideo}
+          onReveal={onReveal}
+          onGone={onGone}
+        />
+      )}
       <MusicButton music={music} />
     </main>
   );

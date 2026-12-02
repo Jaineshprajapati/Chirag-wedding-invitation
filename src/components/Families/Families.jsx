@@ -32,7 +32,6 @@ function Side({ side, parentLines, delay }) {
     <Reveal kind="rise" delay={delay} className="rp-fam__side">
       {hasText(side.name) && <p className="rp-fam__name">{side.name}</p>}
       {parentLines.length > 0 && <Lines className="rp-fam__parents" lines={parentLines} />}
-      {extraLines.length > 0 && <Lines className="rp-fam__extra" lines={extraLines} />}
     </Reveal>
   );
 }
