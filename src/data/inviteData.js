@@ -94,7 +94,7 @@ export const inviteData = {
       items: [
         event("g1", {
           illustration: "haldi-1",
-          name: "Mandap Muhurat & GrahShanti",
+          name: "GrahShanti",
           date: "2027-02-11",
           time: "14:00",
           venue: `Courtyard, ${HAVELI}`,
@@ -103,7 +103,7 @@ export const inviteData = {
         }),
         event("g2", {
           illustration: "haldi-1",
-          name: "Haldi & Pithi Ceremony",
+          name: "Haldi Ceremony",
           date: "2027-02-11",
           time: "15:30",
           venue: `Courtyard, ${HAVELI}`,
@@ -112,7 +112,7 @@ export const inviteData = {
         }),
         event("g3", {
           illustration: "sangeet-1",
-          name: "Sangeet Night",
+          name: "Garba Night",
           date: "2027-02-11",
           time: "21:00",
           venue: `Darbar Hall, ${HAVELI}`,
