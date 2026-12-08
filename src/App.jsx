@@ -91,7 +91,7 @@ export default function App() {
           />
         )}
         {showGallery && <Gallery data={gallery} />}
-        <Rsvp data={rsvp} />
+        {/* <Rsvp data={rsvp} /> */}
         {showFooter && <Footer data={footer} />}
       </div>
 
