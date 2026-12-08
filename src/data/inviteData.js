@@ -10,9 +10,10 @@ const withNames = (lead, a, b) => ({
   joiner: "&",
 });
 
-const PLACE = "Lake Pichola, Udaipur";
-const MAP = "https://maps.google.com/?q=Lake+Pichola+Udaipur";
+const PLACE = "Shreenath Nagar, Junagadh";
+const Vidhi_Map = "https://maps.app.goo.gl/c3R8sCieRgfgTURm8?g_st=aw";
 const HAVELI = "Rang Mahal Haveli";
+const Marriage_Map = "https://maps.app.goo.gl/NFT6oXY9nRjco1XGA?g_st=aw";
 
 const event = (id, o) => ({
   id,
@@ -42,7 +43,7 @@ export const inviteData = {
     partnerOne: "Chirag",
     partnerJoiner: "&",
     partnerTwo: "Bhakti",
-    weddingDateISO: "2027-02-12T07:00:00+05:30", // 12 Feb 2027, 7:00 AM IST
+    weddingDateISO: "2027-02-12T07:00:00+05:30",
     scrollHint: "Scroll down",
     saveHeading: "Save the Date",
     scratchKicker: "SCRATCH TO UNLOCK",
@@ -59,11 +60,6 @@ export const inviteData = {
         "Mr. Jayantibhai Bajaniya",
         "Mrs. Manishaben Bajaniya",
       ),
-      extra: withNames(
-        "Grandson of",
-        "Late Shri Bhanwar Singh Rathore",
-        "Smt. Sushila Devi",
-      ),
     },
     two: {
       name: "Bhakti Tank",
@@ -71,11 +67,6 @@ export const inviteData = {
         "Daughter of",
         "Mr. Kishorbhai Tank",
         "Mrs. Bhavnaben Tank",
-      ),
-      extra: withNames(
-        "Granddaughter of",
-        "Shri Narendra Singh Shekhawat",
-        "Late Smt. Padma Devi",
       ),
     },
   },
@@ -88,45 +79,107 @@ export const inviteData = {
     calendarLabel: "Add to Calendar",
     split: false, // true = groom / bride picker, false = one combined schedule
     one: {
-      label: "Vihaan",
-      team: "Team Groom",
+      label: "Chirag",
+      team: "Groom",
       photo: "/assets/templates/rajasthan-palace/v1/side-groom.webp",
       items: [
         event("g1", {
-          illustration: "haldi-1",
-          name: "GrahShanti",
+          illustration: "grahshanti",
+          name: "Grahshanti",
           date: "2027-02-11",
-          time: "14:00",
-          venue: `Courtyard, ${HAVELI}`,
+          time: "13:30",
+          venue: `Shyam Vadi`,
           address: PLACE,
-          mapUrl: MAP,
+          mapUrl: Vidhi_Map,
         }),
         event("g2", {
+          illustration: "Mameru",
+          name: "Mameru",
+          date: "2027-02-11",
+          time: "14:00",
+          venue: `Shyam Vadi`,
+          address: PLACE,
+          mapUrl: Vidhi_Map,
+        }),
+        event("g3", {
           illustration: "haldi-1",
           name: "Haldi Ceremony",
           date: "2027-02-11",
-          time: "15:30",
-          venue: `Courtyard, ${HAVELI}`,
+          time: "16:00",
+          venue: `Shyam Vadi`,
           address: PLACE,
-          mapUrl: MAP,
+          mapUrl: Vidhi_Map,
         }),
-        event("g3", {
+        event("g4", {
+          illustration: "sangeet-1",
+          name: "Garba Night",
+          date: "2027-02-11",
+          time: "20:30",
+          venue: `Shyam Vadi`,
+          address: PLACE,
+          mapUrl: Vidhi_Map,
+        }),
+        event("g5", {
+          illustration: "wedding-1",
+          name: "Baraat & Wedding",
+          date: "2027-02-12",
+          time: "07:00",
+          venue: `Gurjar Kshatriya Kadiya Samaj`,
+          address: "Piplana",
+          mapUrl: Marriage_Map,
+        }),
+       
+      ],
+    },
+    two: {
+      label: "Bhakti",
+      team: "Bride",
+      photo: "/assets/templates/rajasthan-palace/v1/side-bride.webp",
+      items: [
+        event("b1", {
+          illustration: "grahshanti",
+          name: "Grahshanti",
+          date: "2027-02-11",
+          time: "07:00",
+          venue: `Gurjar Kshatriya Kadiya Samaj`,
+          address: "Piplana",
+          mapUrl: Marriage_Map,
+        }),
+        event("b2", {
+          illustration: "Mameru",
+          name: "Mameru",
+          date: "2027-02-11",
+          time: "10:00",
+          venue: `Gurjar Kshatriya Kadiya Samaj`,
+          address: "Piplana",
+          mapUrl: Marriage_Map,
+        }),
+        event("b3", {
+          illustration: "haldi-1",
+          name: "Haldi",
+          date: "2027-02-11",
+          time: "15:00",
+          venue: `Gurjar Kshatriya Kadiya Samaj`,
+          address: "Piplana",
+          mapUrl: Marriage_Map,
+        }),
+        event("b4", {
           illustration: "sangeet-1",
           name: "Garba Night",
           date: "2027-02-11",
           time: "21:00",
-          venue: `Darbar Hall, ${HAVELI}`,
-          address: PLACE,
-          mapUrl: MAP,
+          venue: `Gurjar Kshatriya Kadiya Samaj`,
+          address: "Piplana",
+          mapUrl: Marriage_Map,
         }),
-        event("g4", {
-          illustration: "wedding-4",
-          name: "Baraat & Wedding",
+        event("b5", {
+          illustration: "wedding-1",
+          name: "Wedding",
           date: "2027-02-12",
           time: "07:00",
-          venue: `Lakeside Lawns, ${HAVELI}`,
-          address: PLACE,
-          mapUrl: MAP,
+          venue: `Gurjar Kshatriya Kadiya Samaj`,
+          address: "Piplana",
+          mapUrl: Marriage_Map,
         }),
         // event("g5", {
         //   illustration: "wedding-reception-1",

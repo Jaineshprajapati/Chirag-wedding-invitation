@@ -48,6 +48,8 @@ const LOCAL_ILLUSTRATIONS = new Set([
   "sangeet-1",
   "wedding-4",
   "wedding-reception-1",
+  "grahshanti",
+  "Mameru",
 ]);
 
 export function illustrationUrl(name) {
@@ -57,7 +59,12 @@ export function illustrationUrl(name) {
 }
 
 /** Layout constants measured from the artwork (fractions of image size). */
-export const EVENT_CARD_ART = { ratio: 0.6857, top: 0.135, bottom: 0.205, inline: 0.11 };
+export const EVENT_CARD_ART = {
+  ratio: 0.6857,
+  top: 0.135,
+  bottom: 0.205,
+  inline: 0.11,
+};
 export const SIDE_PICKER_ART = {
   ratio: 0.5596,
   plaqueTop: 0.731,
